@@ -1,0 +1,31 @@
+@host = http://localhost:8080
+
+### Escribir una escena nueva desde cero
+POST {{host}}/responses
+Content-Type: application/json
+
+{
+    "model": "FilmScriptPipeline",
+    "input": "Escribe la primera escena de un thriller noir ambientado en la Ciudad de México, 1955. Dos detectives se encuentran en una cantina del centro histórico. El Detective Vargas es veterano y cínico. La Detective Luna es joven e idealista. Están investigando la desaparición de un político.",
+    "stream": false
+}
+
+### Analizar y expandir un guión existente
+POST {{host}}/responses
+Content-Type: application/json
+
+{
+    "model": "FilmScriptPipeline",
+    "input": "Analiza el siguiente guión y escribe la escena siguiente:\n\nINT. CANTINA EL REFUGIO - NOCHE\n\nHumo de cigarrillos flota bajo lámparas amarillentas. DETECTIVE VARGAS (55, traje arrugado, ojos cansados) observa su tequila sin tocarlo.\n\nVARGAS\nLlega tarde, Luna.\n\nDETECTIVE LUNA (28, blazer oscuro, mirada aguda) se desliza en el asiento frente a él.\n\nLUNA\nEstaba revisando el expediente del senador. Algo no cuadra.\n\nVARGAS\nNada cuadra en esta ciudad.\n\n",
+    "stream": false
+}
+
+### Validar continuidad de múltiples escenas
+POST {{host}}/responses
+Content-Type: application/json
+
+{
+    "model": "FilmScriptPipeline",
+    "input": "Valida la continuidad entre estas escenas y corrige cualquier problema:\n\nESCENA 1: Vargas llega a la cantina a las 9pm, lleva su pistola reglamentaria.\nESCENA 2: Luna menciona que Vargas llamó a las 10pm desde su casa.\nESCENA 3: Vargas saca un revolver (no tiene pistola reglamentaria) en la cantina.\n\nNota: Hay contradicciones intencionales para probar el pipeline.",
+    "stream": false
+}

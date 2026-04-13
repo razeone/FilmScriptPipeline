@@ -1,0 +1,41 @@
+name: FilmScriptPipeline
+displayName: "Pipeline Multi-Agente para Guiones Cinematográficos"
+description: >
+  Pipeline de 4 etapas para escritura y validación de guiones de cine.
+  Analista (SLM) analiza tono, estilo, personajes y continuidad.
+  Escritor (LLM) genera escenas, diálogos y worldbuilding.
+  Validador (SLM) verifica coherencia y detecta contradicciones.
+  Reescritor (LLM) corrige problemas encontrados.
+  Soporta múltiples backends: Azure OpenAI, Azure AI Foundry, Ollama.
+metadata:
+  authors:
+    - Film Script Pipeline Team
+  tags:
+    - Azure AI AgentServer
+    - Microsoft Agent Framework
+    - Workflows
+    - Multi-Agent
+    - SLM
+    - Film Scripts
+template:
+  kind: hosted
+  name: FilmScriptPipeline
+  protocols:
+    - protocol: responses
+      version: v1
+  environment_variables:
+    - name: FILM_PIPELINE_BACKEND
+      value: "azure-openai"
+    - name: AZURE_OPENAI_ENDPOINT
+      value: ${AZURE_OPENAI_ENDPOINT}
+    - name: AZURE_OPENAI_SLM_DEPLOYMENT
+      value: "{{slm}}"
+    - name: AZURE_OPENAI_LLM_DEPLOYMENT
+      value: "{{llm}}"
+resources:
+  - name: slm
+    kind: model
+    id: gpt-4o-mini
+  - name: llm
+    kind: model
+    id: gpt-4o

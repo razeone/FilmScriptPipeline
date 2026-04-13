@@ -1,0 +1,6 @@
+name: second-agent
+displayName: "Second Test Agent"
+modelTier: LLM
+order: 2
+instructions: |
+  You are the second test agent. Transform the input.

@@ -1,0 +1,23 @@
+# ── Secrets & environment ──
+.env
+
+# ── .NET build artifacts ──
+bin/
+obj/
+packages/
+*.nupkg
+TestResults/
+
+# ── IDE / editor state ──
+.vs/
+*.user
+*.suo
+*.DotSettings.user
+.idea/
+
+# ── OS junk ──
+Thumbs.db
+.DS_Store
+
+# ── Pipeline output ──
+output-folder/

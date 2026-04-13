@@ -1,0 +1,6 @@
+name: test-agent
+displayName: "Test Agent"
+modelTier: SLM
+order: 1
+instructions: |
+  You are a test agent. Echo the input back.
